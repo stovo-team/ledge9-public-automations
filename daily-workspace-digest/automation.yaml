@@ -1,0 +1,18 @@
+schema_version: v1
+id: ledge9.daily-workspace-digest
+version: "0.1.0"
+name: Daily Workspace Digest
+description: Sends a morning summary of workspace knowledge updates and pending approvals.
+triggers:
+  - kind: schedule.cron
+    cron: "0 9 * * *"
+required_capabilities:
+  - knowledge:read
+  - messenger:send
+outbound_policy:
+  default_approval_mode: auto
+  allow_auto_for_high_risk: false
+  approval_ttl_seconds: 86400
+  rate_limit:
+    max_per_window: 5
+    window_seconds: 86400

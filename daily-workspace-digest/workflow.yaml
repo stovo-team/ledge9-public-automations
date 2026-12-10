@@ -1,0 +1,19 @@
+schema_version: v1
+steps:
+  - id: search_updates
+    kind: knowledge.search
+    inputs:
+      query: "recent updates action items"
+  - id: draft_digest
+    kind: llm.draft
+    prompt: prompts/digest.opf.md
+    inputs:
+      summary_context: "{{ steps.search_updates.results }}"
+  - id: send_digest
+    kind: action.propose
+    capability: messenger:send
+    risk_level: low
+    inputs:
+      target: "{{ trigger.payload.owner_chat_id }}"
+      text: "{{ steps.draft_digest.output.digest_text }}"
+      idempotency_key: "digest:{{ trigger.event_id }}"
